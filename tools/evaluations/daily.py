@@ -30,6 +30,23 @@ TRACKS = {
 }
 
 
+# Both tracks remain visible on days when the broader rotation has a different focus.
+SPECIALS = {
+    "AgentRL 调度": (
+        "工具剩余等待、缓存恢复和无效预取",
+        "轨迹优先级、组内长尾与奖励汇集",
+        "样本新鲜度、版本切换与中断恢复",
+        "沙箱、推理与训练之间的背压和公平性",
+    ),
+    "推理性能优化": (
+        "首词排队、负载生成和长输入干扰",
+        "解码关键路径、发射空隙和图填充",
+        "多卡慢卡、通信重叠与专家路由",
+        "质量约束下的达标吞吐、显存与成本",
+    ),
+}
+
+
 def status(header, domain):
     m = re.search(rf"^- {re.escape(domain)} (完成|部分|受阻) [^\n]+", header, re.M)
     return m[1] if m else None
@@ -81,6 +98,8 @@ def main():
     print(f"已检查 {len(reports)} 份简报，最近记录", reports[-1][0] if reports else "无")
     for domain, start, topic in plan(reports, today):
         print(domain, start, "至", today, "加查", topic)
+    for name, options in SPECIALS.items():
+        print("专项追踪", name, options[today.toordinal() % len(options)])
     for group in "RX":
         pool = [q for q in qs.values() if q.id.startswith(group)]
         item = pool[today.toordinal() % len(pool)]

@@ -99,7 +99,14 @@ def prioritize_topics(todo, topics, events, weekday):
     for topic in topics:
         key = "topic/" + topic["id"]
         if key in events:
+            event = events[key]
             active.update(topic["sources"])
+            # Older events lack a snapshot. Do not reopen historical topics without a delta.
+            if event["state"] == "integrated" and "sources" in event:
+                added = sorted(set(topic["sources"]) - set(event["sources"]))
+                if added:
+                    choices.append((-sum(topic["scores"].values()), key,
+                                    "复核新增来源 " + ", ".join(added) + "：" + topic["question"]))
             continue
         score, status = classify(topic)
         if status not in ("可建专题", "优先深研"):

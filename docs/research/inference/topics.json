@@ -44,12 +44,28 @@
   },
   {
     "id": "agent-return",
-    "question": "如何根据工具调用的返回时间选择缓存预取时机？",
-    "sources": ["arxiv/2612.33167v1"],
-    "scores": {"impact": 1, "gap": 2, "evidence": 1, "test": 1},
-    "gap": "已有工具调用与分层迁移两端的解释，缺少跨端预测误差分析。",
-    "evidence": "目前只有一篇论文，尚无独立负载证据。",
-    "counterexample": "同工具长尾请求可能使预取过早占用空间或过迟阻塞。",
-    "next": "寻找独立运行轨迹或另一类调度器作为对照。"
+    "question": "AgentRL 调度怎样把工具返回预测、缓存预取、轨迹排序和版本准入接到训练组交付？",
+    "sources": ["arxiv/2612.33167v1", "arxiv/2603.28101v1", "verl/254a23ed-tools", "areal/b23fa6cf-admission"],
+    "scores": {"impact": 2, "gap": 2, "evidence": 2, "test": 2},
+    "gap": "工具、缓存和准入分散在不同页面，缺少对何时恢复、先跑谁与是否再开一组的联合判断。",
+    "evidence": "工具返回和轨迹长度分开查论文，汇集与准入分别查 verl、AReaL。组合策略为教学推演。",
+    "counterexample": "工具晚返回时提前占槽可能拖慢其他组，却不提前完成目标组。",
+    "next": "追踪工具长尾、奖励等待与部分组训练的统计偏差，优先补不同调度目标产生相反选择的样例。",
+    "owner": "F34",
+    "route": "agent_rl_scheduling",
+    "tests": ["R13", "R14", "R15"]
+  },
+  {
+    "id": "inference-performance",
+    "question": "推理性能优化如何从跨卡时间线估算可兑现收益，再用请求级目标验收？",
+    "sources": ["osdi/2024-distserve", "vllm/199cb9b9-metrics", "arxiv/2605.24217v2"],
+    "scores": {"impact": 2, "gap": 2, "evidence": 2, "test": 2},
+    "gap": "已有测量和优化选型，缺少从并行事件汇合、关键路径迁移到服务验收的推演。",
+    "evidence": "服务干扰与发压偏差分别查原文，指标分母查固定源码；并行与串行对照可手算。",
+    "counterexample": "平均每词延迟相同但最大停顿不同；已被隐藏的通信缩短后步耗时不变。",
+    "next": "持续查证算子和通信收益能否传至请求完成点，以及不同负载下的质量、吞吐与成本。",
+    "owner": "T42",
+    "route": "inference_performance",
+    "tests": ["X07", "X08", "X09"]
   }
 ]

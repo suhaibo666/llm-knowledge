@@ -12,6 +12,13 @@
 
 普通周预留三次深研和三次维护。没有待维护项时改查一个缺口，反之亦然。每天最多五条候选是筛选上限，不是五项都要立项。优先处理正确性风险、到期复查和能跨页改变答案的事项，兼顾两条主线。周检合并重复候选，写明不采纳原因。若连续两周 ready 净积压，下一周优先消化待维护项，暂停低价值扩题。错过日期不重复生成旧日报，按最近一次成功窗口补查；错过周检在下一次运行补做。
 
+## 长期跟踪的两项决策
+
+- [AgentRL 调度](../../../wiki/courses/agent_rl_scheduling.md)每天轮换工具等待与预取、组内长尾、版本与重试、资源背压。证据要能落到训练端消费或正确性，不把服务延迟改善直接折算为训练收益。
+- [推理性能优化](../../../wiki/courses/inference_performance.md)每天轮换首词排队、解码关键路径、多卡通信和质量成本。优先收录有可复核时间线、反例和明确对照条件的增量。
+
+两项都在原任务内查新，共用每日五条候选上限。没有实质变化不重复写稿。用户指定的专项回溯通过 [primary.json](primary.json) 保存以前未入日报的原始材料，必须填写唯一键、链接、定位与适用边界，不能重新包装成当天新闻。每次写入 integrated 事件时用 sources 保存已采纳来源列表。以后把新来源加入 topics.json 对应组，队列会提示复核新增部分。复核后重新验收，或将无实质增量的发现单独归类并说明原因。新方向仍可从开放探索进入。
+
 ## 一次运行
 
 在仓库根目录操作。计划器只读本地材料，联网、读证据、技术判断和编辑由定时 Agent 完成。克隆仓库不会创建该定时任务。
@@ -22,7 +29,7 @@ python3 -m tools.evaluations.topics
 python3 -m tools.evaluations.pipeline
 python3 -m tools.evaluations.verify_sources
 python3 -m tools.evaluations.run --replay
-python3 -m unittest tools.evaluations.test_pilot tools.evaluations.test_pipeline tools.evaluations.test_topics
+python3 -m unittest tools.evaluations.test_pilot tools.evaluations.test_pipeline tools.evaluations.test_topics tools.evaluations.test_specials
 ```
 
 pipeline 合并日报来源键、前八页证据未齐的问题和定位漂移，按研究记录去重。阶段为 research、maintain、review、urgent 或 idle。传入 `--date 2026-12-27` 可预览周日安排。已有当日事件时重跑默认不重复处理常规项。缺源码仓库或旧提交属于环境缺口，记录未核验，不得把失败项静默算通过。证据报警会让命令返回非零，先查明原因再继续独立工作。动态队列无需提交快照。

@@ -12,6 +12,11 @@ All source ingestions and significant wiki updates are logged here.
 
 ---
 
+## 2026-12-23 · AgentRL 调度与推理性能优化
+
+- [[courses/agent_rl_scheduling|AgentRL 调度路线]] 与 [[34_agent_rl_scheduling_guide|调度指南]] 贯通工具返回、设备缓存、组完成与版本准入。分别核对 verl 和 AReaL 的固定实现。
+- [[courses/inference_performance|推理性能优化路线]] 与 [[42_inference_critical_path_guide|关键路径分析]] 连接服务指标、解码依赖和单变量验收。数字均为教学推演，未执行设备实验。
+
 ## 2026-12-23 · 强化学习采样一致性专题
 
 - 新增 [[courses/rollout_consistency|跨域导读]] 和 [[33_rollout_logprob_diagnosis_guide|逐词对数概率排查]]。训练侧与推理侧分别采用 verl 的 `eb5e6920` 和 vLLM 的 `1962218a` 两个独立样例，未更改框架域基线。同步后训练框架索引与课程入口，并复算推理框架页数。

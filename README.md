@@ -53,6 +53,8 @@ tools/          # 维护工具：check_links/check_math/check_markdown/check_ass
 | 课程 | 讲什么 |
 |---|---|
 | [`torch.compile` 端到端阅读课程](wiki/courses/torch_compile_end_to_end.md) | 从 `torch.compile` 入口一路读到 Inductor codegen 的阅读顺序 |
+| [AgentRL 调度](wiki/courses/agent_rl_scheduling.md) | 从工具返回、前缀预取到有效训练组的[调度选择](wiki/02_engineering/04_posttrain_frameworks/34_agent_rl_scheduling_guide.md) |
+| [推理性能优化](wiki/courses/inference_performance.md) | 从服务测量到设备与多卡优化，用[关键路径](wiki/01_theory/05_inference/42_inference_critical_path_guide.md)核算可兑现的收益 |
 | [RL rollout 一致性](wiki/courses/rollout_consistency.md) | 从策略版本与缓存失效到逐词复现，含[排查指南](wiki/02_engineering/04_posttrain_frameworks/33_rollout_logprob_diagnosis_guide.md) |
 | [LLM 后训练前沿阅读课程](wiki/courses/posttraining_frontier.md) | 后训练算法与 Infra 的交叉阅读路线 |
 | [Megatron-LM 阅读路径](wiki/courses/megatron_lm.md) | 入门三页起步，先走 dense 主干，再按长上下文 / MoE / 性能 / 可靠性等分支分流 |

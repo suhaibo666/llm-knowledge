@@ -29,10 +29,10 @@ title: "LLM Knowledge Wiki — 知识库总索引"
 | 预训练 | [[01_theory/02_pretraining/index]] | 7 | 活跃 |
 | SFT & 低参微调 | [[01_theory/03_sft/index]] | 1 | 待建设 |
 | 后训练对齐 | [[01_theory/04_posttraining/index]] | 22 | 活跃 |
-| 推理基础原理 | [[01_theory/05_inference/index]] | 30 | 29 篇正文已完成 |
+| 推理基础原理 | [[01_theory/05_inference/index]] | 31 | 30 篇正文 |
 | 分布式并行理论 | [[01_theory/06_distributed_parallelism/index]] | 9 | 活跃 |
 
-> 页面数为递归统计（含各级 index，不含 SUPERSEDED 存根），**2026-09-04 全表机械复算，2026-09-08 重算推理框架与 vLLM，2026-09-10 重算模型与 DeepSeek，2026-09-17 重算推理基础原理为 30 页**（`rglob('*.md')`）。这里是全库页面数的唯一真相：README 只描述目录职责，不再并行维护一份篇数。
+> 页面数为递归统计（含各级 index，不含 SUPERSEDED 存根），**2026-09-04 全表机械复算，2026-09-08 重算推理框架与 vLLM，2026-09-10 重算模型与 DeepSeek，2026-09-17 重算推理基础原理为 30 页，2026-12-23 更新为 31 页**（`rglob('*.md')`）。这里是全库页面数的唯一真相：README 只描述目录职责，不再并行维护一份篇数。
 
 ### 02 工程实现
 
@@ -49,7 +49,7 @@ title: "LLM Knowledge Wiki — 知识库总索引"
 | └─ MindSpeed | [[02_engineering/02_train_frameworks/mindspeed/index]] | 6 | 活跃 |
 | 推理框架 | [[02_engineering/03_infer_frameworks/index|推理框架目录]] | 41 | 活跃 |
 | └─ vLLM | [[02_engineering/03_infer_frameworks/vllm/index|vLLM知识地图]] | 27 | 活跃 |
-| 后训练框架 | [[02_engineering/04_posttrain_frameworks/index]] | 54 | 活跃 |
+| 后训练框架 | [[02_engineering/04_posttrain_frameworks/index]] | 55 | 活跃 |
 | └─ verl (HybridFlow) | [[02_engineering/04_posttrain_frameworks/verl/index]] | 17 | 活跃 |
 | └─ slime | [[02_engineering/04_posttrain_frameworks/slime/index]] | 24 | 活跃 |
 | GPU Kernel | [[02_engineering/05_gpu_kernel/index]] | 17 | 活跃 |
@@ -57,7 +57,7 @@ title: "LLM Knowledge Wiki — 知识库总索引"
 | 自动并行 | [[02_engineering/06_auto_parallel/index]] | 2 | 活跃 |
 | 训练可靠性 | [[02_engineering/07_training_reliability/index]] | 5 | 活跃 |
 
-> 同上，**2026-09-04 全表机械复算，2026-09-08 再次重算推理框架与 vLLM**。Megatron-LM 的 36 页为 35 篇内容页 + index；本次复算相对上一版修正了三处漂移：后训练对齐 18→22、后训练框架 47→49、`verl/` 15→17。后训练框架 2026-12-23 重算为 54。
+> 同上，**2026-09-04 全表机械复算，2026-09-08 再次重算推理框架与 vLLM**。Megatron-LM 的 36 页为 35 篇内容页 + index；本次复算相对上一版修正了三处漂移：后训练对齐 18→22、后训练框架 47→49、`verl/` 15→17。后训练框架 2026-12-23 重算为 55。
 
 ### courses 课程入口
 
@@ -68,6 +68,8 @@ title: "LLM Knowledge Wiki — 知识库总索引"
 |------|------|---------|
 | torch.compile 端到端 | [[courses/torch_compile_end_to_end]] | `01_pytorch` 四层功能树(eager 地基→Dynamo→AOTAutograd→Graph IR/Passes→Inductor→缓存→调试→运行时图→导出/分布式) |
 | Megatron-LM 阅读路径 | [[courses/megatron_lm]] | `02_engineering/02_train_frameworks/megatron-lm` 全域 35 篇内容页(入门 01–03→核心训练 10–19→优化与可靠性 20–29→Runtime/集成/案例 30–39→参考 40–41) |
+| AgentRL 调度 | [[courses/agent_rl_scheduling]] | 工具等待、缓存恢复、完整组交付与版本准入 |
+| 推理性能优化 | [[courses/inference_performance]] | 从请求到设备定位关键路径，按首词、解码与多卡瓶颈选择对照 |
 | RL rollout 一致性 | [[courses/rollout_consistency]] | 从策略身份、权重发布和缓存清理，到训练与推理的逐词复现 |
 | LLM 后训练前沿 | [[courses/posttraining_frontier]] | `01_theory/04_posttraining`(算法)+ `02_engineering/04_posttrain_frameworks`(框架源码,含 `verl/`、`slime/`)+ `moonshot_kimi`(K3 工业案例)三处功能树(D01→D12:全景地图→算法演进→Agentic→staleness→Infra→框架对比→verl 主链→slime→AReaL→ROLL→CUDA–Ascend→K3 综合案例) |
 

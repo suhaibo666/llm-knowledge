@@ -62,6 +62,11 @@ def vllm(read):
     yield "V09", ("raise NotImplementedError" in ast.unparse(method(core, "EngineCore", name))
                   and "worker_type='new'" in ast.unparse(method(core, "DPEngineCoreProc", name)))
     connectors = "vllm/distributed/kv_transfer/kv_connector/v1/"
+    yield "X08/vLLM", ordered(
+        read("vllm/benchmarks/serve.py"), "def calculate_metrics(", "tpot = 0.0",
+        "if output_len > 1:", "tpots.append(tpot)", "all_tpots.append(tpot)",
+        "valid_metrics.append(all_tpots)", "good_completed += 1",
+        "request_goodput=good_completed / dur_s")
     yield "X06/vLLM", (
         reset_contract(read(connectors + "multi_connector.py"))
         and "self.connector.reset_cache() is False" in

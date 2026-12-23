@@ -19,7 +19,10 @@ DOMAINS = {"V": ENG / "vllm", "M": ENG / "mooncake",
            "F": POST, "L": POST / "verl", "S": POST / "slime"}
 GROUPS = "VMTXR"
 OLD = "3f8c91ed0517911fcc3cbc5bb55b87054eb9afd3"
-CASE_PINS = {"F33": ("eb5e6920883b9936ad2eaacc03b95feb47e3ab5d",
+CASE_PINS = {"F34": ("254a23edc62f25ebfae626e3932ae285d6f86009",
+                     "b23fa6cf9c8edfebcf055079ab78913128bc4579"),
+             "T42": ("199cb9b964822e59ab9b58d88e7be31eb419a2ae",),
+             "F33": ("eb5e6920883b9936ad2eaacc03b95feb47e3ab5d",
                      "1962218ab44de15dace87130f2fe6274eec0ed51")}
 PINS = {"L": "254a23edc62f25ebfae626e3932ae285d6f86009",
         "S": "4c193f1f37509cca70f0e88807a9305b70f63f4e",
@@ -96,6 +99,8 @@ def corpus(pilot=False):
             continue
         for f in sorted(folder.glob("[0-9][0-9]_*.md")):
             key = code + f.name[:2]
+            if pilot and key == "T42":
+                continue
             if key in paths:
                 raise ValueError(f"页面编号冲突 {key}")
             paths[key] = f
@@ -298,7 +303,7 @@ def main():
         return 0
     qs = parse((DOC / "questions.md").read_text(encoding="utf8"))
     if args.pilot:
-        qs = {k: q for k, q in qs.items() if k[0] != "R" and k != "X06"}
+        qs = {k: q for k, q in qs.items() if k[0] in "VMT" or (k[0] == "X" and int(k[1:]) <= 5)}
     if args.blind:
         print(json.dumps({k: v.prompt for k, v in qs.items()}, ensure_ascii=False, indent=2))
         return 0

@@ -32,7 +32,7 @@ def check(topics, sources, paths, questions, events, courses=run.ROOT / "wiki/co
             raise ValueError(f"{key} 缺立项理由或反例")
         members = topic["sources"]
         if not members or len(set(members)) != len(members) or set(members) - sources:
-            raise ValueError(f"{key} 日报来源缺失或重复")
+            raise ValueError(f"{key} 来源缺失或重复")
         covered.update(members)
         score, action = classify(topic)
         event = events.get("topic/" + key, {})
@@ -62,13 +62,29 @@ def check(topics, sources, paths, questions, events, courses=run.ROOT / "wiki/co
     return sorted(ranked, key=lambda r: (-r[0], r[1])), sources - covered
 
 
+def source_keys(reports, primary):
+    # A focused investigation can revisit older evidence without labelling it as daily news.
+    news = {key for _, body in reports for key in re.findall(r"^## 候选 (.+)$", body, re.M)}
+    seen = set()
+    for key, record in primary.items():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]+", key) or key in news:
+            raise ValueError(f"专项来源标识冲突 {key}")
+        url = record["url"]
+        if url in seen or not re.fullmatch(r"https://[^\s]+", url):
+            raise ValueError(f"专项链接重复或无效 {key}")
+        if not record["locator"].strip() or not record["scope"].strip():
+            raise ValueError(f"缺专项证据位置或边界 {key}")
+        seen.add(url)
+    return news | set(primary)
+
+
 def main():
     reports = [(p.name, p.read_text(encoding="utf8")) for p in sorted(daily.DIR.glob("????-??-??.md"))]
     qs = run.parse((run.DOC / "questions.md").read_text(encoding="utf8"))
     errors = daily.audit(reports, qs)
     if errors:
         raise ValueError("\n".join(errors))
-    sources = {key for _, body in reports for key in re.findall(r"^## 候选 (.+)$", body, re.M)}
+    sources = source_keys(reports, json.loads((BASE / "primary.json").read_text(encoding="utf8")))
     events = history([json.loads(line) for line in (BASE / "events.jsonl").read_text().splitlines() if line.strip()])
     topics = json.loads((BASE / "topics.json").read_text(encoding="utf8"))
     ranked, unseen = check(topics, sources, run.corpus(), qs, events)

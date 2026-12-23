@@ -1,0 +1,32 @@
+{
+  "arxiv/2603.28101v1": {
+    "url": "https://arxiv.org/pdf/2603.28101v1",
+    "locator": "Heddle §4，图 9 与算法 1，工具返回后的轨迹长度预测与优先级",
+    "scope": "轨迹剩余工作和工具剩余等待是不同预测目标，不能把长轨迹优先直接当成缓存预取顺序。"
+  },
+  "verl/254a23ed-tools": {
+    "url": "https://github.com/verl-project/verl/blob/254a23edc62f25ebfae626e3932ae285d6f86009/verl/experimental/agent_loop/tool_agent_loop.py",
+    "locator": "ToolAgentLoop._handle_processing_tools_state",
+    "scope": "并发工具列表的裁剪和汇集，未证明算法组完整。"
+  },
+  "areal/b23fa6cf-admission": {
+    "url": "https://github.com/areal-project/AReaL/blob/b23fa6cf9c8edfebcf055079ab78913128bc4579/areal/infra/staleness_manager.py",
+    "locator": "StalenessManager.get_capacity 与 on_version_recovered",
+    "scope": "并发和版本余量，未假定所有框架都以组为单位准入。"
+  },
+  "osdi/2024-distserve": {
+    "url": "https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf",
+    "locator": "DistServe §2.3、§3，干扰、延迟目标和放置约束",
+    "scope": "按服务目标分析预填充和解码；不将论文收益外推到当前设备。"
+  },
+  "vllm/199cb9b9-metrics": {
+    "url": "https://github.com/vllm-project/vllm/blob/199cb9b964822e59ab9b58d88e7be31eb419a2ae/vllm/benchmarks/serve.py",
+    "locator": "calculate_metrics 的 all_tpots、tpots、good_completed 与 request_goodput",
+    "scope": "给定提交的指标计算和单词输出分支。"
+  },
+  "arxiv/2605.24217v2": {
+    "url": "https://arxiv.org/pdf/2605.24217v2",
+    "locator": "Identifying and Mitigating Systemic Measurement Bias in Production LLM Inference Benchmarks §4.1–4.2",
+    "scope": "发压端延迟与闭环并发的反例，不能据此归因任意一条线上请求。"
+  }
+}
