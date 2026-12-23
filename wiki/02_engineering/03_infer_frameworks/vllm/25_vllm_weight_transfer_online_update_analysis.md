@@ -7,7 +7,7 @@ title: "vLLM 在线权重更新：受暂停窗口保护的版本可见性协议"
 > **源码基线**：`vllm-project/vllm@199cb9b964822e59ab9b58d88e7be31eb419a2ae`（`main` 快照，2026-09-07 UTC）
 > **主题**：服务不重启时，一次权重更新怎样在 pause 窗口内完成传输、finish 与版本发布，四类后端的数据面与完成语义有何不同，以及哪些派生状态必须随之失效。核心代码在 `vllm/distributed/weight_transfer/`。
 > **适用范围**：Engine 的 pause 窗口、WeightTransfer session、四类内置后端、版本发布与派生状态失效；量化侧的 reload 地址合同归 17 §6.2，DP pause 共识协议归 13 §2.4，权重字节到 Parameter 的写入归 09。
-> **最近更新**：2026-09-16。补齐 utility RPC 的进程跳与多 Engine 扇出，并区分 Ray V1/V2 的回复收集语义。
+> **最近更新**：2026-12-22。补充换权重时对外部缓存清理结果的核验入口。
 
 ---
 
@@ -378,7 +378,7 @@ SparseNCCLWeightTransferEngine.receive_weights
 > [!contradiction]
 > pause 成功不等于外部 KV store 已经清空。`KVConnectorBase_V1.reset_cache()` 默认只记录日志并返回 `None`；`Scheduler.reset_connector_cache()` 只把显式 `False` 视为失败，而 `EngineCore._reset_caches()` 又不检查 prefix reset 的布尔结果。代码能证明设备同步和清理调用顺序，不能证明任意外部存储完成失效。反过来，若强制 preempt 后仍有远程传输持有 KV block，本地 `reset_prefix_cache()` 还会抛出 `RuntimeError`，所以清理也不是无条件成功路径。
 
-在[[02_engineering/03_infer_frameworks/vllm/22_vllm_disaggregated_kv_serving_analysis|分离式 KV Serving]]中，producer 和 consumer 还必须处于兼容权重状态。版本字符串不会进入 connector 的兼容协议，也不会清理远端实例；外部协调者要暂停相关实例、核验各 connector 的失效能力，再共同开放流量。
+组合连接器中，前一个后端返回失败和抛出异常对后续后端的影响不同，见 [[22_vllm_disaggregated_kv_serving_analysis#10. 权重更新、后台 job 与真正清空的边界|外部清理的三种结果]]。在分离式 KV Serving 中，producer 和 consumer 还必须处于兼容权重状态。版本字符串不会进入 connector 的兼容协议，也不会清理远端实例；外部协调者要暂停相关实例、核验各 connector 的失效能力，再共同开放流量。
 
 ### 5.2 speculative draft、LoRA 与 Model Runner
 

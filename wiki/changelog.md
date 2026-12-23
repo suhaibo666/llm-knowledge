@@ -12,6 +12,15 @@ All source ingestions and significant wiki updates are logged here.
 
 ---
 
+## 2026-12-23 · 强化学习采样一致性专题
+
+- 新增 [[courses/rollout_consistency|跨域导读]] 和 [[33_rollout_logprob_diagnosis_guide|逐词对数概率排查]]。训练侧与推理侧分别采用 verl 的 `eb5e6920` 和 vLLM 的 `1962218a` 两个独立样例，未更改框架域基线。同步后训练框架索引与课程入口，并复算推理框架页数。
+- 修正 [[20_vllm_fused_ops_and_kernels_analysis|vLLM 融合算子]] 中旋转位置编码图的边标签，保留两次除法与偏移值 2，避免 Mermaid 误读括号。
+
+## 2026-12-22 · vLLM 换权重时的组合清理
+
+- [[22_vllm_disaggregated_kv_serving_analysis|分离式 KV Serving]] §10 与 §14.7 区分返回失败、未实现清理和抛出异常，给出两个连接器的调用顺序与恢复条件。[[25_vllm_weight_transfer_online_update_analysis|在线权重更新]] §5.1 链接到该处。源码基线保持 `199cb9b9`，未运行外部存储服务。
+
 ## 2026-09-24：新建 Mooncake 源码子域，取代论文页并补齐与 vLLM 的联动
 
 - 新建 [[02_engineering/03_infer_frameworks/mooncake/index|Mooncake 源码地图]]：6 篇正文统一钉 `kvcache-ai/Mooncake@7d3a94e9`（`main`，2026-09-24），20 页另钉 `vllm-project/vllm@199cb9b9`，与 vLLM 域一致。规划、覆盖矩阵与决定记在本地规划文件；检出放在 `../../97-llm/`。

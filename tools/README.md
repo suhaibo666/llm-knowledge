@@ -2,6 +2,7 @@
 
 | 内容 | 用途 |
 |---|---|
+| [evaluations/](../docs/evaluations/README.md) | 推理知识评测、历史错误回放、固定源码核验、每日候选检查及[研究维护调度](../docs/research/inference/README.md) |
 | `check_links.py` | Obsidian 链接健康检查（broken/ambiguous/裸 index/孤儿页）。`python tools/check_links.py`，`--json` 全量，`--strict` 做门禁 |
 | `check_math.py` | Obsidian/MathJax 公式检查。`python tools/check_math.py --strict <文件或目录>` 检查指定内容，`python tools/check_math.py --changed --strict` 检查 Git 变更 |
 | `docs-site/` | 锁定版本的 Quartz 本地文档启动器、配置、补丁、单元测试与浏览器验收脚本 |

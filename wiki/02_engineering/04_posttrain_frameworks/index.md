@@ -6,7 +6,7 @@ title: "后训练框架 — 目录索引"
 
 > 覆盖 RLHF/对齐训练基础设施、Coding RL Sandbox 与 Infra、TitanRL 异步 GRPO/DAPO 源码级实现、工业 RL 训练框架
 > (verl/slime/AReaL/ROLL)源码分析与 CUDA–Ascend 映射。
-> 最后更新: 2026-09-17（slime 基线 `4c193f1f`；系统覆盖表按 `find` 复算，消除 vime 重复计数）
+> 最后更新: 2026-12-23（新增跨框架逐词概率排查，两个案例独立固定版本）
 
 ---
 
@@ -18,7 +18,7 @@ title: "后训练框架 — 目录索引"
 
 1. **权重要在两套分片布局之间来回搬**——训练侧的 TP/PP/EP 切法和推理侧不一样，每次策略更新后都要重分片并发布；
 2. **两个引擎在时间上争抢同一批卡**——rollout 的长尾（少数长轨迹拖住整批）与训练的气泡必须互相填充，否则利用率对半砍；
-3. **训练与推理的数值必须一致**——两侧 log-prob 若不逐位对齐，importance ratio 就不是 1，梯度带上系统性偏差。
+3. **训练与推理的数值必须一致**——对同一行为策略和输入，逐词概率偏差可能改变重要性比。先区分策略更新与实现误差，见 [[33_rollout_logprob_diagnosis_guide|逐词对齐排查]]。
 
 这三件事决定了本域的核心抽象不是"模型"或"算法"，而是 **control plane / data plane / weight plane 三个平面**：谁下命令、数据怎么流、权重怎么发布。
 
@@ -37,9 +37,9 @@ title: "后训练框架 — 目录索引"
 | **TRL / NeMo-RL / Tinker / KDFlow / OpenRLHF** | 仅在 OPD 支持度对照表里做**选型定位**，本库**没有**源码级深挖 | 0 篇（仅出现在对照表） | — |
 | **TitanRL** | TorchTitan 的异步 RL 运行时：版本窗口、全局 token 归一化与 GRPO/DAPO | 1 篇（**源码专题**） | 见页头 |
 | **Sandbox / RL Infra 效率 / OPD 系统侧** | **技术专题而非产品**：跨框架的公开资料综述（RollArt、ProRL Agent、Kimi K3、Claude 4 访谈等） | 4 篇 | 公开资料，见各页头 |
-| **跨框架机制与对照** | 三平面机制总览（D05）、工业框架对比（D06）、CUDA–Ascend 栈对照（D11） | 3 篇 | 见各页头 |
+| **跨框架机制与对照** | 三平面机制总览（D05）、工业框架对比（D06）、CUDA–Ascend 栈对照（D11）、逐词对数概率排查 | 4 篇 | 见各页头 |
 
-> 计数（2026-09-17 按 `find` 复算）：本目录共 53 个 Markdown 文件 = 根目录 11 篇内容页 + index、`verl/` 17 个、`slime/` 24 个；上表各行合计与之一致。
+> 计数（2026-12-23 按 `find` 复算）：本目录共 54 个 Markdown 文件 = 根目录 12 篇内容页 + index、`verl/` 17 个、`slime/` 24 个；上表各行合计与之一致。
 
 > 引用注意：能力清单里的源码锚点主要落在 **verl 与 slime**。AReaL 与 ROLL 只有架构专题一篇，不足以支撑"这类框架都如何如何"的断言；跨框架的横向结论请以 [[30_rl_framework_comparison]] 的证据分级为准，那页对每条能力标了四级支持证据。
 
@@ -111,8 +111,14 @@ title: "后训练框架 — 目录索引"
 | 3 | [[30_rl_framework_comparison]] | 工业框架统一机制矩阵对比 |
 | 3 | [[31_cuda_ascend_posttraining_stack_comparison]] | CUDA–Ascend 后训练栈对照 |
 | 3 | [[32_opd_framework_support_comparison]] | 六框架 OPD 支持对照与选型(veRL/slime/TRL/NeMo-RL/Tinker/KDFlow) |
+| 3 | [[33_rollout_logprob_diagnosis_guide]] | 训练重算与采样记录不一致时如何做对照 |
 
 ## 页面列表
+
+### 训练与采样对照
+
+- [[33_rollout_logprob_diagnosis_guide|逐词对数概率排查]] 用两个独立版本样例区分采样后处理与量化前向差异。
+- [[courses/rollout_consistency|RL rollout 一致性阅读路线]] 从策略身份、权重发布与缓存失效读到逐词复现。
 
 ### TitanRL 异步运行时与 RL 算法实现（kb-reorg P5 归位）
 

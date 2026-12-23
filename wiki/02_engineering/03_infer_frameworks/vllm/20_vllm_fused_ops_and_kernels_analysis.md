@@ -470,7 +470,7 @@ flowchart TB
     O["各自写回原 Q/K 通道<br/>其余旋转对同理；ch8…ch63 只归一化；V 不变"]
     N -->|n1 与 n5| NX
     N -->|n2 与 n3| GJ
-    NX -->|pairOffset = (8/2)/2 = 2| SH
+    NX -->|pairOffset = 8 ÷ 2 ÷ 2 = 2| SH
     SH -->|伙伴寄存器值| NR
     GJ -->|相邻寄存器值| GR
     NR -->|NEOX 输出| O

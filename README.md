@@ -1,6 +1,6 @@
 # LLM Knowledge Base
 
-LLM 训练与推理技术知识库，由 Claude Code Agent 维护。全库共 **446 篇** Markdown 分析页，覆盖从模型结构、并行理论到框架源码级机制的完整链路。
+LLM 训练与推理技术知识库，由 Claude Code 与 Codex 维护，覆盖从模型结构、并行理论到框架源码级机制的完整链路。
 
 三种浏览方式：
 
@@ -15,7 +15,7 @@ raw/            # 源材料索引（论文的 arXiv/官方链接说明页、文�
 wiki/           # 分析页（Obsidian vault），功能分类树是唯一内容权威
 ├── 01_theory/        # 理论：模型家族 / 预训练 / SFT / 后训练对齐 / 推理技术 / 分布式并行
 ├── 02_engineering/   # 工程：PyTorch / 训练框架 / 推理框架 / 后训练框架 / GPU Kernel / 自动并行 / 训练可靠性
-├── courses/          # 纯导读层：三条跨域学习路线，只含阅读顺序 + 链接，不承载正文
+├── courses/          # 纯导读层：跨域学习路线，只含阅读顺序 + 链接，不承载正文
 ├── index.md          # 总索引（域级表格）
 └── changelog.md      # 当季变更日志；历史条目按季度归档于 wiki/changelog/
 docs/           # 流程与运营文档：coverage（覆盖台账）/ radar（上游雷达报告）/ research / superpowers（specs、plans）
@@ -53,8 +53,13 @@ tools/          # 维护工具：check_links/check_math/check_markdown/check_ass
 | 课程 | 讲什么 |
 |---|---|
 | [`torch.compile` 端到端阅读课程](wiki/courses/torch_compile_end_to_end.md) | 从 `torch.compile` 入口一路读到 Inductor codegen 的阅读顺序 |
+| [RL rollout 一致性](wiki/courses/rollout_consistency.md) | 从策略版本与缓存失效到逐词复现，含[排查指南](wiki/02_engineering/04_posttrain_frameworks/33_rollout_logprob_diagnosis_guide.md) |
 | [LLM 后训练前沿阅读课程](wiki/courses/posttraining_frontier.md) | 后训练算法与 Infra 的交叉阅读路线 |
 | [Megatron-LM 阅读路径](wiki/courses/megatron_lm.md) | 入门三页起步，先走 dense 主干，再按长上下文 / MoE / 性能 / 可靠性等分支分流 |
+
+## 自主研究与维护
+
+从[每日推理雷达](docs/radar/inference/)进入，查看[候选专题与评分](docs/research/inference/topics.json)、[研究和归档规则](docs/research/inference/README.md)以及[知识评测](docs/evaluations/README.md)。
 
 ## 核心文章索引
 

@@ -7,7 +7,7 @@ title: "vLLM 分离式 KV Serving：用跨 Engine 协议交接可计算状态"
 > **源码基线**：`vllm-project/vllm@199cb9b964822e59ab9b58d88e7be31eb419a2ae`（`main` 快照，2026-09-07 UTC）
 > **主题**：同一请求的 KV 如何跨 Engine 交接、取得可计算性，并解除源和目标的持有。
 > **适用范围**：V1 KV connector 的 Scheduler/worker 合同，NIXL pull/push、MoRIIO、Mooncake 直连与 Mooncake store 的不同实现，以及 `MultiConnector` 的组合语义；源码与测试静态核验，未实跑多机或外部传输服务。
-> **最近更新**：2026-09-24。按 Mooncake 源码更正 `mooncake_protocol` 与 Mooncake reset ACK 的语义，并在 §6.4、§7 指向 Mooncake 侧的联动页。
+> **最近更新**：2026-12-22。补充组合连接器清理时的失败传播与换权重后的复用条件。
 
 ## 1. 十二个 prompt token，搬完三个 block 为什么还要再算一个 token
 
@@ -709,6 +709,16 @@ worker 以 `max(old_expiry, now + lease_extension)` 续期。**TTL 重定位不�
 
 `Scheduler.reset_connector_cache` 只把显式 `False` 视为失败；基类 `KVConnectorBase_V1.reset_cache` 不实现清理时返回 `None`，仍会被 Scheduler 视为成功。`EngineCore._reset_caches` 又未消费 `reset_prefix_cache` 的 bool。因此 pause 完成或通用 reset 返回不能证明任意外部 KV 存储已经清空。
 
+组合连接器还要分清**清理返回失败和清理抛出异常**。`vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py::MultiConnector.reset_cache` 先按顺序调用子连接器，把每次返回值与 `False` 做身份比较并存成列表，最后才调 `all(results)`。设 A、B 依次注册，B 负责外部缓存。下表按源码推演，假定没有其他线程同时改写缓存。
+
+| A 的行为 | B 是否收到清理调用 | 组合层的结果 |
+|---|---|---|
+| 返回 `False` | 仍调用 B，假设 B 返回 `True` | 返回 `False`，B 的操作不会被撤销 |
+| 返回 `None` | 仍调用 B，假设 B 返回 `True` | 返回 `True`，但 A 可能沿用了基类空实现 |
+| 抛出异常 | B 尚未被调用 | 异常传出组合层，没有汇总结果 |
+
+因此，强化学习采样（rollout）换权重后，若旧的键值缓存可能与新权重不兼容，恢复流量前应逐个确认旧写入已排空、旧键已失效，或用新命名空间隔离旧键。仅凭组合返回值无法判断哪些后端已经执行了清理。
+
 Mooncake 是显式实现的例子：`MooncakeStoreConnector.reset_cache` 转到 `MooncakeStoreScheduler.reset_store`，经 rank 0 admin 通道请求 `remove_all(force=True)`，等待 ACK/NACK。rank 0 的 `LookupKeyServer` 丢弃 `remove_all` 的返回码（Mooncake 以负错误码而不是异常报告失败），只有 Python 异常才回 NACK，所以 ACK 只说明调用没有抛异常，不证明 store 已经清空；它先排空的也只是 rank 0 的发送队列，调用方的暂停仍然必要（见 [[20_mooncake_vllm_integration_analysis|Mooncake 的 vLLM 集成]] §4.5）。它要求调用者事先消除在途 lookup/transfer，并阻止新 put；否则 reset 与旧写入/查询交错仍可重引入陈旧状态。这是该 connector 的实现边界，不是外部 store 的普遍保证。
 
 最后，HTTP 请求集合为空也不能让后台债务停摆。`KVConnectorBase_V1.has_pending_push_work` 的 TODO 是改为更通用的 keep-alive hook；当前 push 依赖它推进收尾，Mooncake store 则在 `_pinned_saves` 非空时返回 true，以便 worker completion 在后续 step 返回 Scheduler。源码并未承诺未来统一全部 completion 驱动。异步 load 的容量预留和 0-token hooks 都属于同一个要求：**等待 I/O 的状态仍需要被执行系统推进**。
@@ -1079,7 +1089,7 @@ P/D 分离能否改善端到端表现，要看被隔离掉的排队干扰是否�
 | `update_state_after_alloc` | 被选中的子拿真实 `num_external_tokens`；其余子也收到**真实 blocks**，但 `num_external_tokens=0` | 这正是 `KVConnectorBase_V1.update_state_after_alloc` docstring 要求"按 `num_external_tokens` 而非 blocks 是否为空判断"的原因 |
 | `has_pending_push_work` | `any` | 任一子有后台债务，engine 就继续 step |
 | `register_finished_partial_tail` | 每个子都调用，`any` | 任一子接管尾块，block 就留到 `get_finished` |
-| `reset_cache` | `all(c.reset_cache() is not False)` | 与 §10 的 Scheduler 规则一致：只有显式 `False` 算失败 |
+| `reset_cache` | 先构造结果列表，再做 `all(results)` | 返回 `False` 仍继续调用，抛异常则中断，见 §10 |
 | `get_block_ids_with_load_errors` | 并集 | 任一子报告的失效 block 都进 `invalid_block_ids` |
 | `get_handshake_metadata` | 取第一个非 `None` | 握手身份只来自一个子 connector |
 
