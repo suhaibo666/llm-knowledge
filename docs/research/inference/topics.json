@@ -15,12 +15,12 @@
   {
     "id": "policy-snapshot",
     "question": "异步采样中如何同时约束整条轨迹的策略身份与各分片的发布可见性？",
-    "sources": ["arxiv/2612.16393v1", "arxiv/2612.18092v1"],
+    "sources": ["arxiv/2612.16393v1", "arxiv/2612.18092v1", "verl/9419"],
     "scores": {"impact": 2, "gap": 2, "evidence": 1, "test": 2},
     "gap": "现有 DORA 和权重发布页没有覆盖共享池原位更新时的并发读者。",
-    "evidence": "两篇论文对应不同问题，尚未证明共享池提供跨分片原子快照。",
+    "evidence": "CoRoll 区分版本追加和旧读者退役；verl/9419 证实延迟读取要求保留桶视图数据。Unison 并发原位写时的跨分片隔离仍未核实。",
     "counterexample": "让两次分片读取跨过一次策略发布，检查能否观察到两个版本。",
-    "next": "先核查 Unison 的写入可见性和读取屏障，再对照 CoRoll 的单轨迹版本约束。"
+    "next": "12 月 27 日查写完成、读完成与覆盖时序，见 2026-12-24-policy-snapshot.md。"
   },
   {
     "id": "kv-movement",
@@ -45,12 +45,12 @@
   {
     "id": "agent-return",
     "question": "AgentRL 调度怎样把工具返回预测、缓存预取、轨迹排序和版本准入接到训练组交付？",
-    "sources": ["arxiv/2612.33167v1", "arxiv/2603.28101v1", "verl/254a23ed-tools", "areal/b23fa6cf-admission"],
+    "sources": ["arxiv/2612.33167v1", "arxiv/2603.28101v1", "verl/254a23ed-tools", "areal/b23fa6cf-admission", "areal/2222", "verl/8645"],
     "scores": {"impact": 2, "gap": 2, "evidence": 2, "test": 2},
     "gap": "工具、缓存和准入分散在不同页面，缺少对何时恢复、先跑谁与是否再开一组的联合判断。",
     "evidence": "工具返回和轨迹长度分开查论文，汇集与准入分别查 verl、AReaL。组合策略为教学推演。",
     "counterexample": "工具晚返回时提前占槽可能拖慢其他组，却不提前完成目标组。",
-    "next": "追踪工具长尾、奖励等待与部分组训练的统计偏差，优先补不同调度目标产生相反选择的样例。",
+    "next": "复核 Harbor 样例的同分过滤是否改变有效组分母，以及共享前缀池排空、断连和旧键失效之间的差别。",
     "owner": "F34",
     "route": "agent_rl_scheduling",
     "tests": ["R13", "R14", "R15"]
@@ -58,14 +58,24 @@
   {
     "id": "inference-performance",
     "question": "推理性能优化如何从跨卡时间线估算可兑现收益，再用请求级目标验收？",
-    "sources": ["osdi/2024-distserve", "vllm/199cb9b9-metrics", "arxiv/2605.24217v2"],
+    "sources": ["osdi/2024-distserve", "vllm/199cb9b9-metrics", "arxiv/2605.24217v2", "sglang/59985"],
     "scores": {"impact": 2, "gap": 2, "evidence": 2, "test": 2},
     "gap": "已有测量和优化选型，缺少从并行事件汇合、关键路径迁移到服务验收的推演。",
     "evidence": "服务干扰与发压偏差分别查原文，指标分母查固定源码；并行与串行对照可手算。",
     "counterexample": "平均每词延迟相同但最大停顿不同；已被隐藏的通信缩短后步耗时不变。",
-    "next": "持续查证算子和通信收益能否传至请求完成点，以及不同负载下的质量、吞吐与成本。",
+    "next": "对照 SGLang 的去重单流与双流路径，核实主流汇合、异常清理和慢卡时间，避免把重复计算减少归给重叠。",
     "owner": "T42",
     "route": "inference_performance",
     "tests": ["X07", "X08", "X09"]
+  },
+  {
+    "id": "agent-tier-routing",
+    "question": "输入长度分级能否指导共享设备重分区，同时保证长输出请求的延迟？",
+    "sources": ["arxiv/2612.36498v1"],
+    "scores": {"impact": 1, "gap": 2, "evidence": 1, "test": 1},
+    "gap": "已有请求准入和分池分析，缺少快路由与慢分区控制间的反馈条件。",
+    "evidence": "SAGER 的推理侧机制可定位，缺少独立负载和重分区开销的交叉核验。",
+    "counterexample": "输入长度不变而生成尾部变长时，按输入划分的容量估计可能失效。",
+    "next": "先找不同输入输出相关性的到达轨迹，再评估重配置是否有净收益。"
   }
 ]
