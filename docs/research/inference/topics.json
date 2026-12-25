@@ -167,5 +167,39 @@
     "evidence": "Google 官方文章给出多项基准和实验条件，但没有独立实现核对或完整训练消费数据。",
     "counterexample": "1M burst 使用临时数据库配置，55 TB 长跑使用持久化状态；不能把两个数字拼为一个场景。",
     "next": "寻找 env-rl 官方实现和独立 AgentRL 轨迹，测量沙箱尾延迟是否传到完整训练组交付。"
+  },
+  {
+    "id": "inference-energy-goodput",
+    "question": "如何在推理优化中同时约束 SLO 达标、goodput、总能耗和连接/发压口径？",
+    "sources": [
+      "arxiv/2612.28002v1"
+    ],
+    "scores": {
+      "impact": 2,
+      "gap": 2,
+      "evidence": 1,
+      "test": 2
+    },
+    "gap": "现有性能方法和指标页区分吞吐与 SLO，但没有把能源和发压端偏差纳入一个验收口径。",
+    "evidence": "论文提供单卡 57 次运行与明确 SLO，尚无本地复现。",
+    "counterexample": "最低能耗每 token 的负载可能无法达成延迟 SLO；连接复用可能改变框架比较。",
+    "next": "补一份固定连接、固定到达、SLO-compliant-token 的对照协议。"
+  },
+  {
+    "id": "vllm-performance-dashboard",
+    "question": "如何使用提交级性能仪表盘比较推理优化，避免混用负载和阈值？",
+    "sources": [
+      "vllm/performance-dashboard"
+    ],
+    "scores": {
+      "impact": 1,
+      "gap": 1,
+      "evidence": 2,
+      "test": 2
+    },
+    "gap": "已有性能评测页缺少对持续仪表盘 artifact 和最大双阈值并发的说明。",
+    "evidence": "官方文档明确比较输入输出长度、并发/QPS、TTFT、TPOT 和阈值并发。",
+    "counterexample": "不同请求集合或连接方式的吞吐比不能归因于代码优化。",
+    "next": "将 artifact 比较条件接到固定热缓存、无探针测量协议。"
   }
 ]
