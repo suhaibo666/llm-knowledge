@@ -28,5 +28,15 @@
     "url": "https://arxiv.org/pdf/2605.24217v2",
     "locator": "Identifying and Mitigating Systemic Measurement Bias in Production LLM Inference Benchmarks §4.1–4.2",
     "scope": "发压端延迟与闭环并发的反例，不能据此归因任意一条线上请求。"
+  },
+  "arxiv/2612.38927v1": {
+    "url": "https://arxiv.org/pdf/2612.38927v1",
+    "locator": "RampMeter，式 1、图 13 与 §6，2026-12-23 第一版",
+    "scope": "估计已打开会话的预期缓存需求，控制新会话准入。不能直接推出训练组可接受的策略年龄。"
+  },
+  "nebius/rollout-bank-20260928": {
+    "url": "https://nebius.com/blog/posts/in-agentic-rl-faster-tokens-are-not-enough",
+    "locator": "2026-09-28，Bank groups in completion order",
+    "scope": "工程团队在完整且合格的组中按完成顺序取用。依赖有界的候选窗口，不保证训练分布无偏。"
   }
 }
