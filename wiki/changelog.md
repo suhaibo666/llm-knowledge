@@ -12,6 +12,12 @@ All source ingestions and significant wiki updates are logged here.
 
 ---
 
+## 2026-12-29 · AgentRL 完整组与合格组
+
+- [[34_agent_rl_scheduling_guide|AgentRL 调度]] §4 增加同分、版本过期与额外候选挤占缓存的三个反例，区分组完成、可开训和训练实际消费三个时刻。保留原有源码基线。
+
+---
+
 ## 2026-12-23 · AgentRL 调度与推理性能优化
 
 - [[courses/agent_rl_scheduling|AgentRL 调度路线]] 与 [[34_agent_rl_scheduling_guide|调度指南]] 贯通工具返回、设备缓存、组完成与版本准入。分别核对 verl 和 AReaL 的固定实现。

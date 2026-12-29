@@ -1,4 +1,5 @@
 """Replay the two teaching examples. No hardware, device timing or model dependencies."""
+import re
 import unittest
 
 from tools.evaluations import pipeline, run, topics
@@ -32,6 +33,34 @@ class Scheduling(unittest.TestCase):
         self.assertEqual(finish(orders[1], dict(ready, G=18)), (20, 26))
         self.assertEqual(finish(orders[2], dict(ready, G=18)), (20, 20))
         self.assertIn("第 26 秒", body)
+
+    def test_complete_groups_can_expire_before_consumption(self):
+        body = article("F34")
+        groups = {
+            label: (int(t), int(a), int(b), int(version))
+            for label, t, a, b, version in re.findall(
+                r"^\| ([A-D]) \| (\d+) 秒 \| (\d)、(\d) \| (\d+) \|", body, re.M)
+        }
+        self.assertEqual(set(groups), set("ABCD"))
+
+        def earliest(arrivals, release=None):
+            for now in sorted({g[0] for g in arrivals.values()}):
+                policy = 9 if release is not None and now >= release else 8
+                eligible = sorted(
+                    (t, name) for name, (t, a, b, version) in arrivals.items()
+                    if t <= now and abs(a-b) > 1e-6 and 0 <= policy-version <= 1
+                )
+                if len(eligible) >= 2:
+                    return "、".join(name for _, name in eligible[:2]), now
+            return None
+
+        extra = dict(groups, E=(5, 0, 1, 8))
+        delayed = dict(extra, C=(11, *extra["C"][1:]))
+        for case, expected in [(groups, ("C、D", 9)), (extra, ("E、C", 6)), (delayed, ("E、D", 9))]:
+            self.assertEqual(earliest(case), expected)
+            self.assertIn(f"| {expected[0]} | {expected[1]} 秒 |", body)
+        self.assertIsNone(earliest(groups, release=7))
+        self.assertIn("第 9 秒也只剩 D", body)
 
     def test_admission_is_not_concurrency(self):
         capacity = min(8 - 3, (4 + 1 + 1) * 4 - 20 - 3)
