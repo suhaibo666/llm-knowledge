@@ -284,5 +284,56 @@
     "evidence": "vLLM 的跨块归约与受控拒绝测试、SGLang 的全空语法对象列表测试分属不同机制。",
     "counterexample": "局部块无残差并不等于全局无残差。没有语法对象也不意味着合法集合为空。",
     "next": "按处理阶段列出最小反例，优先回到各自的采样页，不将两个修复拼成统一回退规则。"
+  },
+  {
+    "id": "autotune-cache-isolation",
+    "question": "推理自动调优缓存的键是否包含所有会改变 kernel 选择的运行时角色和分离模式？",
+    "sources": [
+      "sglang/62647"
+    ],
+    "scores": {
+      "impact": 2,
+      "gap": 1,
+      "evidence": 2,
+      "test": 2
+    },
+    "gap": "性能路径记录了 shape 与后端，但缺少 PD 角色对 autotune 缓存身份的约束。",
+    "evidence": "提交只改官方 SGLang 的 FlashInfer autotune 键，暂未独立核验其他框架。",
+    "counterexample": "相同 shape 的 prefill/decode 可能适合不同 kernel，缓存误复用会影响后续性能。",
+    "next": "寻找不同设备和调优缓存失效测试后再补正文。"
+  },
+  {
+    "id": "fp8-expert-scale-state",
+    "question": "FP8 共享专家的权重和 scale 更新怎样保持同一版本？",
+    "sources": [
+      "sglang/62795"
+    ],
+    "scores": {
+      "impact": 2,
+      "gap": 2,
+      "evidence": 1,
+      "test": 2
+    },
+    "gap": "量化推理页解释 scale，但没有把共享专家状态更新与路由结果连接起来。",
+    "evidence": "提交只修改一个 fused MoE 层，尚无跨后端核验。",
+    "counterexample": "权重与 scale 各自合法，但组合后可产生错误输出。",
+    "next": "先找测试用例和其他量化后端的读取顺序，再决定是否建专题。"
+  },
+  {
+    "id": "sparse-attn-verification",
+    "question": "稀疏 Attention 与投机验证组合的索引、元数据和回退成本怎样计入关键路径？",
+    "sources": [
+      "sglang/62363"
+    ],
+    "scores": {
+      "impact": 2,
+      "gap": 1,
+      "evidence": 1,
+      "test": 2
+    },
+    "gap": "稀疏 Attention 和投机解码当前分属两页，缺少组合成本的核算。",
+    "evidence": "提交新增多个组件，但尚未确认默认启用和公开基准。",
+    "counterexample": "减少候选读取后，索引与验证元数据可能成为新的关键路径。",
+    "next": "先查默认开关和单元测试，再决定是否补充性能方法页。"
   }
 ]
