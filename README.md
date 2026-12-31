@@ -1,6 +1,6 @@
 # LLM Knowledge Base
 
-LLM 训练与推理技术知识库，由 Claude Code 与 Codex 维护，覆盖从模型结构、并行理论到框架源码级机制的完整链路。
+面向 AI 基础设施、模型架构与技术演进的知识库，覆盖数据、预训练、后训练、多模态、智能体、评测、训练与推理系统。
 
 三种浏览方式：
 
@@ -60,6 +60,8 @@ tools/          # 维护工具：check_links/check_math/check_markdown/check_ass
 | [Megatron-LM 阅读路径](wiki/courses/megatron_lm.md) | 入门三页起步，先走 dense 主干，再按长上下文 / MoE / 性能 / 可靠性等分支分流 |
 
 ## 自主研究与维护
+
+从[模型技术报告与演进追踪](docs/research/models/README.md)按技术问题阅读八家模型的解读，或进入[模型家族索引](wiki/01_theory/01_models/index.md)。
 
 从[每日推理雷达](docs/radar/inference/)进入，查看[候选专题与评分](docs/research/inference/topics.json)、[研究和归档规则](docs/research/inference/README.md)以及[知识评测](docs/evaluations/README.md)。
 

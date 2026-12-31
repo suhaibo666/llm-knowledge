@@ -5,7 +5,7 @@ title: "GLM/智谱 AI 技术路线总览"
 # GLM/智谱 AI 技术路线总览
 
 > GLM (General Language Model) 是智谱 AI (Zhipu AI) 与清华大学 KEG 实验室开发的大语言模型系列。
-> 最后更新: 2026-07-31（kb-reorg P7 Task 7:目录内分段编号）
+> 最后更新：2026-12-31
 
 ---
 
@@ -26,6 +26,7 @@ title: "GLM/智谱 AI 技术路线总览"
 | [[24_glm5_agentic_rl_deepdive]] | 深潜(段 2) | §3.6+§4 RL Infra:slime/全异步解耦 RL/环境扩展 |
 | [[25_glm5_training_stability_deepdive]] | 深潜(段 2) | 训练稳定性:跨章主线,失配 × 噪声 × 故障 |
 | [[26_glm5_low_precision_chip_deepdive]] | 深潜(段 2) | §2.4.3+§3.6.2+§5 低精度+国产芯片:INT4 QAT→FP8→W4A8 |
+| [[27_glm_5_4_depth_accounting_analysis]] | 深潜(段 2) | GLM-5.3 到 5.4 的参数复用与深度核算 |
 
 ---
 

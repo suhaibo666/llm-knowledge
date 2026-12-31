@@ -4,7 +4,7 @@ title: "LLM Knowledge Wiki — 知识库总索引"
 
 # LLM Knowledge Wiki — 知识库总索引
 
-> 最后更新: 2026-12-23
+> 最后更新：2026-12-31
 
 ---
 
@@ -20,19 +20,23 @@ title: "LLM Knowledge Wiki — 知识库总索引"
 
 | 领域 | 入口 | 页面数 | 状态 |
 |------|------|--------|------|
-| 模型 | [[01_theory/01_models/index|模型架构与模型家族]] | 68 | 活跃 |
-| └─ DeepSeek | [[01_theory/01_models/deepseek/index|DeepSeek 模型家族]] | 23 | 活跃 |
-| └─ Kimi | [[01_theory/01_models/moonshot_kimi/index]] | 15 | 活跃 |
-| └─ GLM | [[01_theory/01_models/zhipu_glm/index]] | 12 | 活跃 |
-| └─ Qwen | [[01_theory/01_models/alibaba_qwen/index]] | 6 | 活跃 |
+| 模型 | [[01_theory/01_models/index|模型架构与模型家族]] | 80 | 活跃 |
+| └─ DeepSeek | [[01_theory/01_models/deepseek/index|DeepSeek 模型家族]] | 24 | 活跃 |
+| └─ Kimi | [[01_theory/01_models/moonshot_kimi/index]] | 16 | 活跃 |
+| └─ GLM | [[01_theory/01_models/zhipu_glm/index]] | 13 | 活跃 |
+| └─ Qwen | [[01_theory/01_models/alibaba_qwen/index]] | 7 | 活跃 |
 | └─ LongCat (美团) | [[01_theory/01_models/meituan_longcat/index]] | 3 | 活跃 |
+| └─ Claude | [[01_theory/01_models/anthropic/index|Claude 技术演进]] | 2 | 活跃 |
+| └─ Gemini | [[01_theory/01_models/google/index|Gemini 技术演进]] | 2 | 活跃 |
+| └─ OpenAI | [[01_theory/01_models/openai/index|OpenAI 技术演进]] | 2 | 活跃 |
+| └─ MiniMax | [[01_theory/01_models/minimax/index|MiniMax 技术演进]] | 2 | 活跃 |
 | 预训练 | [[01_theory/02_pretraining/index]] | 7 | 活跃 |
 | SFT & 低参微调 | [[01_theory/03_sft/index]] | 1 | 待建设 |
 | 后训练对齐 | [[01_theory/04_posttraining/index]] | 22 | 活跃 |
 | 推理基础原理 | [[01_theory/05_inference/index]] | 31 | 30 篇正文 |
 | 分布式并行理论 | [[01_theory/06_distributed_parallelism/index]] | 9 | 活跃 |
 
-> 页面数为递归统计（含各级 index，不含 SUPERSEDED 存根），**2026-09-04 全表机械复算，2026-09-08 重算推理框架与 vLLM，2026-09-10 重算模型与 DeepSeek，2026-09-17 重算推理基础原理为 30 页，2026-12-23 更新为 31 页**（`rglob('*.md')`）。这里是全库页面数的唯一真相：README 只描述目录职责，不再并行维护一份篇数。
+> 页面数为递归统计（含各级 index，不含 SUPERSEDED 存根），**2026-09-04 全表机械复算，2026-09-08 重算推理框架与 vLLM，2026-09-10 重算模型与 DeepSeek，2026-09-17 重算推理基础原理为 30 页，2026-12-23 更新为 31 页，2026-12-31 重算模型家族**（`rglob('*.md')`）。这里是全库页面数的唯一真相：README 只描述目录职责，不再并行维护一份篇数。
 
 ### 02 工程实现
 

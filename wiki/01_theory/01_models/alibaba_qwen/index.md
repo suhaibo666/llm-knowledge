@@ -4,8 +4,8 @@ title: "Qwen / 阿里巴巴技术路线总览"
 
 # Qwen / 阿里巴巴技术路线总览
 
-> Qwen 模型家族的报告分析与开放权重审计入口。当前优先覆盖 2026-08 首次开放 Max 级权重的 Qwen3.8，以及同系列的 27B 紧凑档与 Qwen4 架构预览 Flash-Next。
-> 最后更新：2026-08-27
+> Qwen 模型家族的报告分析与开放权重审计入口。覆盖 Qwen3.8、Flash-Next 与 Qwen4 开放模型。
+> 最后更新：2026-12-31
 
 ---
 
@@ -16,6 +16,7 @@ title: "Qwen / 阿里巴巴技术路线总览"
 | 1 | [[10_qwen3_8_analysis]] | 官方博客 2026-08-03 + `Qwen3.8-2.4T-A95B@207bd685` | 2.4T/95B、3:1 Gated DeltaNet/Attention、512 选 10+1 MoE、真实工作 RL、Max endpoint 与开放 checkpoint 边界、自定义许可证 | ✅ 已摄入 |
 | 1 | [[11_qwen3_8_27b_analysis]] | 模型卡 + `Qwen3.8-27B@1d4bf0f2` | 27.8B **稠密** VL、保留 3:1 混合注意力、1M 靠 YaRN 外推、思考控制三件套、基准口径折扣 | ✅ 已摄入 |
 | 1 | [[12_qwen3_8_flash_next_analysis]] | 模型卡 + `Qwen3.8-Flash-Next@f5d08274` | **Qwen4 架构预览**：QSA 微块稀疏、Gated Residual、20M 条 n-gram 嵌入（51B）、6B 激活越级 | ✅ 已摄入 |
+| 1 | [[13_qwen4_35b_analysis]] | Qwen4-35B-A3B 与 Flash-Next 模型卡和配置 | Qwen4-35B-A3B 如何缩小主干并延长上下文 | ✅ 已摄入 |
 | 2 | [[20_qwen3_8_flash_next_architecture_deepdive]] | 技术报告 §2（2026-08-26，28 页 PDF） | GDN 门控 delta 规则、QSA 两阶段 CPT 训练与 IndexShare 对比、GR 五条消融与跨层路径分析、n-gram 放置与词表缩放 | ✅ 已摄入 |
 | 2 | [[21_qwen3_8_flash_next_optimization_deepdive]] | 技术报告 §3–§4 | Muon 权重归属与拆分融合参数、Canzona、超参缩放律与取消 batch-size warmup、稳定性压力测试、三方基座评测 | ✅ 已摄入 |
 

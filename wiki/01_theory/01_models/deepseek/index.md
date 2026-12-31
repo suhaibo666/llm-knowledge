@@ -5,7 +5,7 @@ title: "DeepSeek 模型家族 — 目录索引"
 # DeepSeek 模型家族 — 目录索引
 
 > 覆盖 DeepSeek LLM、V2、V3、V4、V4.1、R1、Coder、Math、MoE、VL 等全系列
-> 最后更新: 2026-09-10（新增 V4.1 Flash 首发分析，旧 V4 页面保留各自基线）
+> 最后更新：2026-12-31
 
 ---
 
@@ -52,6 +52,7 @@ title: "DeepSeek 模型家族 — 目录索引"
 |------|---------|---------|
 | [[30_deepseek_v4_audit_analysis]] | **审计报告**：以正式版核对全部 V4 页面，列出一致项与订正项 | ★ 入口 |
 | [[31_deepseek_v4_released_checkpoints_analysis]] | **权重对账**：以发布 checkpoint（Pro-0813 / Flash-0731）核对论文超参；新增 DSpark/FP4/参数量三项事实 | ★ 续篇 |
+| [[32_deepseek_v41_flash_1214_analysis]] | DeepSeek V4.1 Flash 从 1017 到 1214 的工具并行与耗时 | 版本对照 |
 
 ---
 

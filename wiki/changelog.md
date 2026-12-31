@@ -12,6 +12,19 @@ All source ingestions and significant wiki updates are logged here.
 
 ---
 
+## 2026-12-31 · 模型架构、训练与系统评测
+
+- GLM 新增 [[27_glm_5_4_depth_accounting_analysis|GLM-5.3 到 5.4 的参数复用与深度核算]]。从两版配置还原物理层、执行层和专家访问次数。再说明该如何读容量和耗时估算。
+- Qwen 新增 [[13_qwen4_35b_analysis|Qwen4-35B-A3B 如何缩小主干并延长上下文]]。比较 Flash-Next 与 Qwen4 的混合层、词组嵌入和专家预算。定位 12 月预测头更新的影响范围。
+- DeepSeek 新增 [[32_deepseek_v41_flash_1214_analysis|DeepSeek V4.1 Flash 从 1017 到 1214 的工具并行与耗时]]。对照三份发布配置和 1214 评测说明。用工具依赖关系拆解任务耗时与训练收益。
+- Kimi 新增 [[16_kimi_k31_pro_analysis|Kimi K3.1 Pro 的稀疏层替换与多领域联合训练]]。逐层对齐 K3 和 K3.1 Pro，区分注意力替换、联合强化学习与智能体的评测条件。
+- MiniMax 新增 [[10_minimax_sparse_attention_analysis|MiniMax M3 的块稀疏注意力怎样训练、选择与执行]]。从 M1 的长推理成本讲到 M3 的分组块选择、梯度隔离、算子合并和训练消融。对照 M3.1 Flash 与 M4 的披露边界。
+- OpenAI 新增 [[10_openai_scaling_reasoning_analysis|OpenAI 从 GPT-4 的规模预测到 o1 和 Astra 的推理评测]]。追溯损失外推、代码题成功率和强化学习推理的变化。分开记录模型快照、测试预算和部署范围。
+- Gemini 新增 [[10_gemini_context_analysis|Gemini 的多模态长上下文从检索到任务完成]]。对照 Gemini 1.5、4 Argon 与 Helium 的证据。区分实验长度、服务窗口、任务质量和工具环境。
+- Claude 新增 [[10_claude_programbench_analysis|Claude Opus 与 Sonnet 5.6 的长任务预算和评测反转]]。重建 ProgramBench 的样本选择、分母与上下文提示对照。讨论如何分离环境、模型和回退服务的影响。
+
+---
+
 ## 2026-12-29 · AgentRL 完整组与合格组
 
 - [[34_agent_rl_scheduling_guide|AgentRL 调度]] §4 增加同分、版本过期与额外候选挤占缓存的三个反例，区分组完成、可开训和训练实际消费三个时刻。保留原有源码基线。

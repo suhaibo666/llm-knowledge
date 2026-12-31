@@ -1,0 +1,105 @@
+{
+  "GLM": {
+    "owner": "27_glm_5_4_depth_accounting_analysis",
+    "reviewed": "2026-12-31",
+    "question": "GLM-5.4 循环层为什么会改变专家路由次数？",
+    "evidence": [
+      "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/config.json",
+      "https://huggingface.co/zai-org/GLM-5.4/blob/76230bee7e48092fc83695c3eace8090793b94c8/config.json",
+      "https://huggingface.co/zai-org/GLM-5.4/blob/76230bee7e48092fc83695c3eace8090793b94c8/README.md",
+      "824"
+    ],
+    "next": "沿 ChatGLM 到 GLM-4 对比位置编码、预训练目标与双语数据。"
+  },
+  "Qwen": {
+    "owner": "13_qwen4_35b_analysis",
+    "reviewed": "2026-12-31",
+    "question": "Qwen4 的查表参数、预测模块和激活量应该怎样核算？",
+    "evidence": [
+      "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+      "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/config.json",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+      "indexer_budget"
+    ],
+    "next": "从 Qwen2-VL 与 Qwen3-Omni 追踪视觉位置编码和流式音频。"
+  },
+  "DeepSeek": {
+    "owner": "32_deepseek_v41_flash_1214_analysis",
+    "reviewed": "2026-12-31",
+    "question": "DeepSeek 1214 的工具并行为什么可能缩短任务却不增加有效训练样本？",
+    "evidence": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/config.json",
+      "21.9"
+    ],
+    "next": "对照 V4.1 Flash 三版的对话模板与工具协议，区分行为和接口变化。"
+  },
+  "Kimi": {
+    "owner": "16_kimi_k31_pro_analysis",
+    "reviewed": "2026-12-31",
+    "question": "Kimi K3.1 Pro 后训练升级改了哪些注意力层，联合训练会偏向短任务吗？",
+    "evidence": [
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/README.md",
+      "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/config.json",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/config.json",
+      "dsa_layers"
+    ],
+    "next": "从 Kimi Audio 到 K3 的多模态对齐，找独立消融。"
+  },
+  "MiniMax": {
+    "owner": "10_minimax_sparse_attention_analysis",
+    "reviewed": "2026-12-31",
+    "question": "MiniMax 稀疏注意力怎样训练索引，为什么要隔离梯度？",
+    "evidence": [
+      "https://arxiv.org/pdf/2506.13585",
+      "https://arxiv.org/pdf/2606.13392v2",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/8f11016727d9e05be3ca12d45ce8ad88ccb2bafe/README.md",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/ce7f4df87d2e05262f5775f373dac4772f134041/README.md",
+      "https://www.minimax.io/blog/m4",
+      "14.2"
+    ],
+    "next": "从 MiniMax-01 到 M1，细读 Lightning Attention 和 CISPO 的梯度与训练消融。"
+  },
+  "OpenAI": {
+    "owner": "10_openai_scaling_reasoning_analysis",
+    "reviewed": "2026-12-31",
+    "question": "GPT-4 代码题的规模预测能否直接外推到 o1 的多次推理？",
+    "evidence": [
+      "https://arxiv.org/pdf/2303.08774v6",
+      "https://arxiv.org/pdf/2412.16720v2",
+      "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "https://deploymentsafety.openai.com/gpt-ada",
+      "几何均值"
+    ],
+    "next": "比较 GPT-4o 与 o1 系统卡的模态、后训练和评测边界。"
+  },
+  "Gemini": {
+    "owner": "10_gemini_context_analysis",
+    "reviewed": "2026-12-31",
+    "question": "Gemini 长上下文检索实验能证明服务窗口和多跳任务质量吗？",
+    "evidence": [
+      "https://arxiv.org/pdf/2403.05530v5",
+      "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "https://deepmind.google/models/model-cards/gemini-helium/",
+      "GraphWalks"
+    ],
+    "next": "沿 Helium 引用链回查 Hydrogen，补齐预训练、数据处理和效率证据。"
+  },
+  "Claude": {
+    "owner": "10_claude_programbench_analysis",
+    "reviewed": "2026-12-31",
+    "question": "Claude 的 ProgramBench 排名为什么受剩余预算提示影响？",
+    "evidence": [
+      "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=230",
+      "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=11",
+      "16.9"
+    ],
+    "next": "对读 Claude 3 与 Opus 5.6，追踪长文评测的题集和工具变化。"
+  }
+}

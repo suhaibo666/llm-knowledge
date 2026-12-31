@@ -5,7 +5,7 @@ title: "Kimi/Moonshot AI 技术路线总览"
 # Kimi/Moonshot AI 技术路线总览
 
 > Kimi 是 Moonshot AI（月之暗面）开发的大语言模型系列，以长上下文能力和推理能力著称。
-> 最后更新: 2026-07-31（kb-reorg P7 Task 7:目录内分段编号 + `kimi_k2.5_analysis` 消点号→`kimi_k2_5_analysis`）
+> 最后更新：2026-12-31
 
 ---
 
@@ -21,6 +21,7 @@ title: "Kimi/Moonshot AI 技术路线总览"
 | [[13_kimi_k2_5_analysis]] | 核心机制(段 1) | Kimi K2.5:1.1T MoE,视觉 Agent 智能融合 |
 | [[14_kimi_k3_analysis]] | 核心机制(段 1) | Kimi K3:2.78T MoE 旗舰,KDA+AttnRes+Stable LatentMoE,1M 上下文 |
 | [[15_kimi_k2_6_k2_7_analysis]] | 核心机制(段 1) | K2.6 与 K2.7-Code:同一副 1T 骨架上的两次纯后训练发布 |
+| [[16_kimi_k31_pro_analysis]] | 核心机制(段 1) | Kimi K3.1 Pro 的稀疏层替换与多领域联合训练 |
 | [[20_gdn_kda_linear_attention_analysis]] | 深潜(段 2) | Gated Delta Networks + KDA 机制深挖:从 QKVABZ 到 chunkwise 仿射扫描 |
 | [[21_gdn_kda_kernel_implementation_analysis]] | 深潜(段 2) | GDN/KDA 训练与推理 Kernel 实现(FLA/SGLang) |
 | [[22_kimi_k3_architecture_deepdive]] | 深潜(段 2) | K3 架构深挖:Attention Residuals、Stable LatentMoE、KDA:Gated MLA 混合比 |
