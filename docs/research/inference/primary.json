@@ -38,5 +38,10 @@
     "url": "https://nebius.com/blog/posts/in-agentic-rl-faster-tokens-are-not-enough",
     "locator": "2026-09-28，Bank groups in completion order",
     "scope": "工程团队在完整且合格的组中按完成顺序取用。依赖有界的候选窗口，不保证训练分布无偏。"
+  },
+  "vllm/3a5cc38a-stats": {
+    "url": "https://github.com/vllm-project/vllm/blob/3a5cc38a7b0b9ef7c17dc670ca186c3c651c1373/vllm/v1/metrics/stats.py#L366-L446",
+    "locator": "RequestSpecDecodeMetrics.observe 和 to_dict，核对 v1/request.py 的 take_spec_decode_stats 与输出处理。",
+    "scope": "仅证明该提交中提议数与验证步数的定义、零步默认值和输出条件。未证明与 verl 实际配套运行。"
   }
 }

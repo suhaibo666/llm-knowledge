@@ -12,6 +12,12 @@ All source ingestions and significant wiki updates are logged here.
 
 ---
 
+## 2027-01-01 · MiniMax 长推理训练
+
+- 新增 [[11_minimax_m1_long_reasoning_analysis|MiniMax-01 到 M1]]，对齐两版配置、报告式 3–7、图 2–3 和表 2，区分词元权重、概率精度和长回答预算。[[10_minimax_sparse_attention_analysis|M3]] 增加前代入口。
+
+---
+
 ## 2026-12-31 · 模型架构、训练与系统评测
 
 - GLM 新增 [[27_glm_5_4_depth_accounting_analysis|GLM-5.3 到 5.4 的参数复用与深度核算]]。从两版配置还原物理层、执行层和专家访问次数。再说明该如何读容量和耗时估算。

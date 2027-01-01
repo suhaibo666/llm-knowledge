@@ -52,7 +52,7 @@
   },
   "MiniMax": {
     "owner": "10_minimax_sparse_attention_analysis",
-    "reviewed": "2026-12-31",
+    "reviewed": "2027-01-01",
     "question": "MiniMax 稀疏注意力怎样训练索引，为什么要隔离梯度？",
     "evidence": [
       "https://arxiv.org/pdf/2506.13585",
@@ -64,7 +64,28 @@
       "https://www.minimax.io/blog/m4",
       "14.2"
     ],
-    "next": "从 MiniMax-01 到 M1，细读 Lightning Attention 和 CISPO 的梯度与训练消融。"
+    "next": "比较 M1 与 M3 的长文检索任务，查找同长度、同题集和同成本对照。缺少对照时保持两条独立基线。",
+    "additional_cases": [
+      {
+        "owner": "11_minimax_m1_long_reasoning_analysis",
+        "question": "MiniMax M1 长推理的 CISPO 为什么裁剪后仍有梯度？训练步数减半能否推导整机加速？",
+        "evidence": [
+          "https://arxiv.org/pdf/2501.08313v1",
+          "https://arxiv.org/pdf/2506.13585v1",
+          "https://arxiv.org/pdf/2501.08313v1#page=4",
+          "https://huggingface.co/MiniMaxAI/MiniMax-M1-40k/blob/2d1d1c2f00c97fc1245bfce7648649b76e0a8e6e/config.json",
+          "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/8d1494b1a260e22040d5b9b2eb332eb44500b34d/config.json",
+          "https://arxiv.org/pdf/2506.13585v1#page=8",
+          "https://arxiv.org/pdf/2506.13585v1#page=6",
+          "https://arxiv.org/pdf/2506.13585v1#page=13",
+          "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/8d1494b1a260e22040d5b9b2eb332eb44500b34d/README.md",
+          "0.987319",
+          "0.997135",
+          "Qwen2.5-32B-Base",
+          "−1.2"
+        ]
+      }
+    ]
   },
   "OpenAI": {
     "owner": "10_openai_scaling_reasoning_analysis",

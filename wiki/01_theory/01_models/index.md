@@ -5,7 +5,7 @@ title: "模型架构与模型家族 — 目录索引"
 # 模型架构与模型家族 — 目录索引
 
 > 覆盖 Transformer 架构、缩放定律、模型技术报告
-> 最后更新：2026-12-31
+> 最后更新：2027-01-01
 
 ---
 
@@ -23,7 +23,7 @@ title: "模型架构与模型家族 — 目录索引"
 
 | 家族 | 专项解读 |
 |---|---|
-| [[01_theory/01_models/minimax/index|MiniMax]] | [[10_minimax_sparse_attention_analysis|MiniMax M3 的块稀疏注意力怎样训练、选择与执行]] |
+| [[01_theory/01_models/minimax/index|MiniMax]] | [[11_minimax_m1_long_reasoning_analysis|从 MiniMax-01 到 M1 的长推理训练]]、[[10_minimax_sparse_attention_analysis|MiniMax M3 的块稀疏注意力怎样训练、选择与执行]] |
 | [[01_theory/01_models/openai/index|OpenAI]] | [[10_openai_scaling_reasoning_analysis|OpenAI 从 GPT-4 的规模预测到 o1 和 Astra 的推理评测]] |
 | [[01_theory/01_models/google/index|Gemini]] | [[10_gemini_context_analysis|Gemini 的多模态长上下文从检索到任务完成]] |
 | [[01_theory/01_models/anthropic/index|Claude]] | [[10_claude_programbench_analysis|Claude Opus 与 Sonnet 5.6 的长任务预算和评测反转]] |

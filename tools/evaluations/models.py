@@ -100,15 +100,17 @@ def review(rows, today):
              if p.stem != "index" and "SUPERSEDED" not in p.name}
     search = search_index(pages)
     missed = 0
-    for family, row in rows.items():
+    cases = [(family, case) for family, row in rows.items()
+             for case in [row, *row.get("additional_cases", [])]]
+    for family, row in cases:
         body = pages[row["owner"]]
-        if not all(anchor in body for anchor in row["evidence"]):
+        if not row["evidence"] or not all(anchor in body for anchor in row["evidence"]):
             raise ValueError(f"{family}: source or claim changed, recheck the evidence")
         ranked = [key for key, section in search(row["question"])]
         rank = ranked.index(row["owner"]) + 1 if row["owner"] in ranked else None
         missed += int(rank is None or rank > 3)
         print(family, "rank", rank, row["owner"])
-    print("top3", len(rows) - missed, "/", len(rows))
+    print("top3", len(cases) - missed, "/", len(cases))
     due = sorted(rows, key=lambda f: (date.fromisoformat(rows[f]["reviewed"]), f))
     for name in due:
         row = rows[name]

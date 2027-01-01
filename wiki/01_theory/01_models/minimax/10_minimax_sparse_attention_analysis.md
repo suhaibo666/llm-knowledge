@@ -8,7 +8,7 @@ title: "MiniMax M3 的块稀疏注意力怎样训练、选择与执行"
 > **发布基线**：`MiniMaxAI/MiniMax-M3.1-Flash@ce7f4df87d2e05262f5775f373dac4772f134041`（2026-12-31 核对）
 > **主题**：从 M1 的长推理成本讲到 M3 的分组块选择、梯度隔离、算子合并和训练消融。对照 M3.1 Flash 与 M4 的披露边界。
 > **适用范围**：MiniMax Sparse Attention 论文 v2 的实验和两份发布配置，各自保留基线。
-> **最近更新**：2026-12-31。核对公开材料，算例为推导，未复跑厂商评测。
+> **最近更新**：2027-01-01。补入 M1 前代解读入口。算例为推导，未复跑厂商评测。
 
 ## 1. 长上下文最贵的工作移到了哪里
 
@@ -75,6 +75,7 @@ title: "MiniMax M3 的块稀疏注意力怎样训练、选择与执行"
 
 ## Related Pages
 
+- [[11_minimax_m1_long_reasoning_analysis]] — 前代用混合递推和裁剪权重扩展推理长度的条件。
 - [[10_moba_analysis]] — 对比其他块选择方式。
 - [[13_qwen4_35b_analysis]] — 对照同预算下的块粒度。
 - [[42_inference_critical_path_guide]] — 从注意力计时回到任务关键路径。

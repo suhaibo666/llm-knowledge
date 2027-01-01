@@ -57,3 +57,15 @@ def test_hub_revision_must_belong_to_selected_org():
     assert models.parse_feed("Qwen", payload) == {"Qwen/Example": "c" * 40}
     with pytest.raises(ValueError):
         models.parse_feed("zai-org", payload)
+
+
+def test_supplementary_case_cannot_be_silently_lost():
+    rows = json.loads((models.DOC / "families.json").read_text())
+    today = max(date.fromisoformat(row["reviewed"]) for row in rows.values())
+    case = rows["MiniMax"]["additional_cases"][0]
+    case["evidence"] = ["unavailable source fixture"]
+    with pytest.raises(ValueError, match="MiniMax: source or claim changed"):
+        models.review(rows, today)
+    case["evidence"] = ["MiniMax"]
+    case["question"] = "absentfixturewordwithoutmatches"
+    assert not models.review(rows, today)
