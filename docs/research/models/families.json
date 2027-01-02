@@ -102,7 +102,7 @@
   },
   "Gemini": {
     "owner": "10_gemini_context_analysis",
-    "reviewed": "2026-12-31",
+    "reviewed": "2027-01-02",
     "question": "Gemini 长上下文检索实验能证明服务窗口和多跳任务质量吗？",
     "evidence": [
       "https://arxiv.org/pdf/2403.05530v5",
@@ -110,7 +110,22 @@
       "https://deepmind.google/models/model-cards/gemini-helium/",
       "GraphWalks"
     ],
-    "next": "沿 Helium 引用链回查 Hydrogen，补齐预训练、数据处理和效率证据。"
+    "next": "查同题、同执行器版本、同思考预算的工具调用费用与失败轨迹。缺逐题数据时不从 Pass^5 反推单次成功率。",
+    "additional_cases": [
+      {
+        "owner": "10_gemini_context_analysis",
+        "question": "Gemini Hydrogen 到 Helium 的同步输出预算翻倍，长工具返回为什么仍可能用尽窗口？Pass^5 如何判断任务可靠性？",
+        "evidence": [
+          "Gemini-4-Carbon-Model-Card.pdf",
+          "Gemini-4-Hydrogen-Model-Card.pdf",
+          "Gemini-Helium-Model-Card.pdf",
+          "gemini_helium_model_evaluation.pdf",
+          "gemini_4_hydrogen_model_evaluation.pdf",
+          "36K",
+          "Pass^5"
+        ]
+      }
+    ]
   },
   "Claude": {
     "owner": "10_claude_programbench_analysis",

@@ -12,6 +12,13 @@ All source ingestions and significant wiki updates are logged here.
 
 ---
 
+## 2027-01-02 · 模型评测协议与解码关键路径
+
+- [[10_gemini_context_analysis|Gemini 长上下文]] 补全 Argon、Carbon、Hydrogen、Helium 引用链，核对同步输出预算、执行器与连续五次通过的分母。
+- [[42_inference_critical_path_guide|推理关键路径]] §2 增加去重后串行对照、争用反例、共享专家汇合、草稿复制和解码图选路。扩充 X07 及本地算例，保留原指标基线。
+
+---
+
 ## 2027-01-01 · MiniMax 长推理训练
 
 - 新增 [[11_minimax_m1_long_reasoning_analysis|MiniMax-01 到 M1]]，对齐两版配置、报告式 3–7、图 2–3 和表 2，区分词元权重、概率精度和长回答预算。[[10_minimax_sparse_attention_analysis|M3]] 增加前代入口。

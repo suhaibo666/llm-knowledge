@@ -6,7 +6,7 @@ title: "LLM 推理基础原理 — 目录索引"
 
 本域解释引擎无关的生成语义、执行成本、状态管理和服务优化原理；具体源码、配置和兼容矩阵由[[02_engineering/03_infer_frameworks/index|推理框架工程域]]负责。下表列出本域 30 篇正文，按阅读主题选择入口。
 
-> **状态**：2026-12-23 增加关键路径分析。原 29 篇于 2026-09-17 完成交叉审阅。来源、算例和核验记录见 `docs/research/2026-09-17-inference-principles-source-ledger.md`。
+> **状态**：2027-01-02 补充关键路径的分步对照。原 29 篇于 2026-09-17 完成交叉审阅。来源、算例和核验记录见 `docs/research/2026-09-17-inference-principles-source-ledger.md`。
 
 ## 分段与本级入口
 
@@ -43,7 +43,7 @@ title: "LLM 推理基础原理 — 目录索引"
 | 35 | [[35_inference_execution_optimization_analysis|推理执行优化：融合、编译、CUDA Graph 与重叠]] | 融合、编译、图和重叠各减少什么成本？ | 已完成，交叉审阅通过 |
 | 40 | [[40_inference_benchmarking_guide|推理性能评测：从指标到可信结论]] | 怎样把性能指标测成可复核结论？ | 已完成，交叉审阅通过 |
 | 41 | [[41_inference_optimization_guide|推理优化组合：从瓶颈证据到可回滚的方案]] | 怎样从观测瓶颈选择并验证优化组合？ | 已完成，交叉审阅通过 |
-| 42 | [[42_inference_critical_path_guide|推理性能优化与关键路径]] | 局部加速能传到请求结束点吗？ | 已核对教学算例 |
+| 42 | [[42_inference_critical_path_guide|推理性能优化与关键路径]] | 分开核算去重、并行和争用，局部加速能传到请求结束点吗？ | 已核对教学算例 |
 
 跨域导读见 [[courses/inference_performance|推理性能优化]]，按首词、解码、设备和服务验收选读。
 

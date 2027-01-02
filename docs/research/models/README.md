@@ -1,6 +1,6 @@
 # 模型演进与 AI 基础设施研究
 
-从[模型家族索引](../../../wiki/01_theory/01_models/index.md)查正文。这里记录选题、来源和未解决的问题。[2027 年 1 月 1 日复核](2027-01-01.md)补充长推理训练。初次核对见 [2026 年 12 月 31 日记录](2026-12-31.md)。表中各行只表示列出的主题已解读，其他章节仍可继续补读。
+从[模型家族索引](../../../wiki/01_theory/01_models/index.md)查正文。这里记录选题、来源和未解决的问题。[2027 年 1 月 2 日复核](2027-01-02.md)补齐 Gemini 模型依赖与评测协议。[2027 年 1 月 1 日复核](2027-01-01.md)补充长推理训练。初次核对见 [2026 年 12 月 31 日记录](2026-12-31.md)。表中各行只表示列出的主题已解读，其他章节仍可继续补读。
 
 | 想解决的问题 | 本轮正文 | 下一步的原始材料 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | 联合训练会怎样改变采样分布 | [Kimi K3.1 Pro](../../../wiki/01_theory/01_models/moonshot_kimi/16_kimi_k31_pro_analysis.md) | [Kimi Audio](../../../raw/01_theory/01_models/moonshot_kimi/Kimi_Audio-2504.18425.md)、[K3 报告](../../../raw/01_theory/01_models/moonshot_kimi/Kimi_K3_Technical_Report_2026-07-28.md) |
 | 长回答怎样训练，稀疏注意力怎样选块 | [MiniMax-01 到 M1](../../../wiki/01_theory/01_models/minimax/11_minimax_m1_long_reasoning_analysis.md)、[M3 深读](../../../wiki/01_theory/01_models/minimax/10_minimax_sparse_attention_analysis.md) | [M1 的评测基线](https://arxiv.org/pdf/2506.13585v1#page=13)与 [M3 的长文对照](https://arxiv.org/pdf/2606.13392v2#page=12)，待统一条件 |
 | 增加训练计算与增加测试预算能否等价比较 | [OpenAI 从 GPT-4 到 Astra](../../../wiki/01_theory/01_models/openai/10_openai_scaling_reasoning_analysis.md) | [GPT-4o](../../../raw/01_theory/01_models/openai/GPT4o_System_Card-2410.21276.md)、[o1](../../../raw/01_theory/01_models/openai/OpenAI_o1_System_Card-2412.16720.md) |
-| 研究长度、产品窗口和任务质量如何对应 | [Gemini 1.5、Argon 与 Helium](../../../wiki/01_theory/01_models/google/10_gemini_context_analysis.md) | [1.5 报告](../../../raw/01_theory/01_models/google/Gemini_1.5_Technical_Report-2403.05530.md)、[Helium 引用的前代卡](https://deepmind.google/models/model-cards/gemini-helium/) |
+| 研究长度、产品窗口和任务质量如何对应 | [Gemini 1.5、Argon 与 Helium](../../../wiki/01_theory/01_models/google/10_gemini_context_analysis.md) | [1.5 报告](../../../raw/01_theory/01_models/google/Gemini_1.5_Technical_Report-2403.05530.md)、[Helium 评测说明](https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf)，待同预算成本对照 |
 | 为什么改变执行器就能反转排名 | [Anthropic Claude 5.6](../../../wiki/01_theory/01_models/anthropic/10_claude_programbench_analysis.md) | [Claude 3 模型卡](../../../raw/01_theory/01_models/anthropic/Claude_3_Model_Card.md)和新版长任务对照 |
 
 ## 每日工作

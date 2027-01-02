@@ -78,6 +78,21 @@ class Performance(unittest.TestCase):
             self.assertIn(f"| {c} | {t} | {elapsed} | {9-elapsed} |", text)
         self.assertIn(f"基线改为 {2 + sum(pairs[0]) + 1} 毫秒", text)
 
+    def test_dedup_can_hide_an_overlap_regression(self):
+        text = article("T42")
+        main, shared, duplicate, join, finish = 6, 4, 2, 0.5, 1
+        serial = main + shared + finish
+        original = duplicate + serial
+        parallel = lambda slow: max(slow, shared) + join + finish
+        self.assertEqual(original - parallel(main), 5.5)
+        self.assertEqual(serial - parallel(main), 3.5)
+        self.assertLess(serial, parallel(10))
+        self.assertLess(parallel(10), original)
+        limit = serial - finish - join
+        self.assertEqual(parallel(limit), serial)
+        self.assertIn(f"最慢分支必须短于 {limit} 毫秒", text)
+        self.assertIn(f"比 B 慢 {parallel(10) - serial} 毫秒", text)
+
     def test_mean_cannot_bound_worst_gap(self):
         a, b = (20, 20, 20), (5, 5, 50)
         self.assertEqual(sum(a), sum(b))
